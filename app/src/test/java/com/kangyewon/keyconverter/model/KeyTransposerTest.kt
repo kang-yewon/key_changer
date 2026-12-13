@@ -50,4 +50,13 @@ class KeyTransposerTest {
             assertEquals(i, KeyTransposer.noteIndexFromTouch(dx, dy))
         }
     }
+
+    @Test
+    fun normalizeAngleDelta_andSnapAngleToSector_handleWrapAround() {
+        assertEquals(20f, KeyTransposer.normalizeAngleDelta(-340f), 0.001f)
+        assertEquals(-20f, KeyTransposer.normalizeAngleDelta(340f), 0.001f)
+        assertEquals(7, KeyTransposer.snapAngleToSector(208f))
+        assertEquals(0, KeyTransposer.snapAngleToSector(355f))
+        assertEquals(11, KeyTransposer.snapAngleToSector(-25f))
+    }
 }

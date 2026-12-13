@@ -78,6 +78,16 @@ private fun KeyConverterApp() {
                         KeySelectionTarget.TARGET -> targetIndex = tappedIndex
                     }
                 },
+                onInnerWheelRotateBy = { deltaDegrees ->
+                    innerRotationDegrees = KeyTransposer.normalizeAngle(
+                        innerRotationDegrees + deltaDegrees
+                    )
+                },
+                onInnerWheelDragEnd = {
+                    val snappedSteps = KeyTransposer.snapAngleToSector(innerRotationDegrees)
+                    innerRotationDegrees = snappedSteps * KeyTransposer.SECTOR_DEGREES
+                    targetIndex = KeyTransposer.normalizeIndex(sourceIndex + snappedSteps)
+                },
                 onConvertClick = {
                     innerRotationDegrees = KeyTransposer.calculateRotationAngle(
                         sourceIndex = sourceIndex,

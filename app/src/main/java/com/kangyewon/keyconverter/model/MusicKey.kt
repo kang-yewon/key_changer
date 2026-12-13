@@ -1,6 +1,7 @@
 package com.kangyewon.keyconverter.model
 
 import kotlin.math.atan2
+import kotlin.math.roundToInt
 
 enum class NotationMode {
     SHARP,
@@ -44,6 +45,22 @@ object KeyTransposer {
 
     fun calculateRotationAngle(sourceIndex: Int, targetIndex: Int): Float {
         return calculateDifference(sourceIndex, targetIndex) * SECTOR_DEGREES
+    }
+
+    fun normalizeAngle(degrees: Float): Float {
+        return ((degrees % 360f) + 360f) % 360f
+    }
+
+    fun normalizeAngleDelta(deltaDegrees: Float): Float {
+        var d = deltaDegrees % 360f
+        if (d > 180f) d -= 360f
+        if (d < -180f) d += 360f
+        return d
+    }
+
+    fun snapAngleToSector(degrees: Float): Int {
+        val normalized = normalizeAngle(degrees)
+        return normalizeIndex((normalized / SECTOR_DEGREES).roundToInt())
     }
 
     /**

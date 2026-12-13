@@ -55,6 +55,8 @@ fun HomeScreen(
     notationMode: NotationMode,
     onSelectActiveTarget: (KeySelectionTarget) -> Unit,
     onOuterKeySelected: (Int) -> Unit,
+    onInnerWheelRotateBy: (Float) -> Unit,
+    onInnerWheelDragEnd: () -> Unit,
     onConvertClick: () -> Unit,
     onSettingsClick: () -> Unit
 ) {
@@ -97,6 +99,8 @@ fun HomeScreen(
                 innerRotationDegrees = innerRotationDegrees,
                 notationMode = notationMode,
                 onOuterKeySelected = onOuterKeySelected,
+                onInnerWheelRotateBy = onInnerWheelRotateBy,
+                onInnerWheelDragEnd = onInnerWheelDragEnd,
                 modifier = Modifier.size(wheelSize)
             )
         }
